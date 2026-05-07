@@ -1,0 +1,68 @@
+version: "3.1"
+
+nlu:
+  - intent: greet
+    examples: |
+      - hola
+      - buen dia
+      - buenas
+      - hola bot
+      - que tal
+      - como va
+
+  - intent: goodbye
+    examples: |
+      - chau
+      - adios
+      - nos vemos
+      - hasta luego
+      - gracias, chau
+
+  - intent: chitchat
+    examples: |
+      - como estas
+      - quien sos
+      - que podes hacer
+      - tenes hambre
+      - contame un chiste
+      - estas ahi
+      - sos una persona
+
+  - intent: buscar_libro
+    examples: |
+      - quiero buscar un libro
+      - busca un libro
+      - necesito informacion de un libro
+      - quiero informacion sobre [Rayuela](titulo_libro)
+      - busca [Cien anios de soledad](titulo_libro)
+      - necesito datos de [El Aleph](titulo_libro)
+      - quiero saber de [Don Quijote de la Mancha](titulo_libro)
+      - mostrame el libro [Pedro Paramo](titulo_libro)
+
+  - intent: buscar_por_autor
+    examples: |
+      - quiero buscar libros de un autor
+      - busca libros por autor
+      - necesito libros de [Borges](nombre_autor)
+      - mostrame libros de [Julio Cortazar](nombre_autor)
+      - que libros hay de [Gabriel Garcia Marquez](nombre_autor)
+      - quiero obras de [Isabel Allende](nombre_autor)
+      - busca libros escritos por [Mario Benedetti](nombre_autor)
+
+  - intent: informar_titulo
+    examples: |
+      - [Rayuela](titulo_libro)
+      - [El Aleph](titulo_libro)
+      - [Cien anios de soledad](titulo_libro)
+      - [Don Quijote de la Mancha](titulo_libro)
+      - el libro es [Pedro Paramo](titulo_libro)
+      - quiero [Ficciones](titulo_libro)
+
+  - intent: informar_autor
+    examples: |
+      - [Borges](nombre_autor)
+      - [Julio Cortazar](nombre_autor)
+      - [Gabriel Garcia Marquez](nombre_autor)
+      - [Isabel Allende](nombre_autor)
+      - el autor es [Mario Benedetti](nombre_autor)
+      - quiero buscar a [Ernesto Sabato](nombre_autor)

@@ -1,0 +1,7 @@
+.venv/
+__pycache__/
+*.pyc
+.rasa/
+models/
+results/
+actions/__pycache__/

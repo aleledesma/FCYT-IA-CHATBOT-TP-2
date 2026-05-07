@@ -1,0 +1,73 @@
+version: "3.1"
+
+intents:
+  - greet:
+      use_entities: []
+  - goodbye:
+      use_entities: []
+  - chitchat:
+      use_entities: []
+  - buscar_libro
+  - buscar_por_autor
+  - informar_titulo:
+      use_entities:
+        - titulo_libro
+  - informar_autor:
+      use_entities:
+        - nombre_autor
+  - nlu_fallback:
+      use_entities: []
+  - EXTERNAL_no_input:
+      use_entities: []
+
+entities:
+  - titulo_libro
+  - nombre_autor
+
+slots:
+  titulo_libro:
+    type: text
+    influence_conversation: false
+    mappings:
+      - type: custom
+  nombre_autor:
+    type: text
+    influence_conversation: false
+    mappings:
+      - type: custom
+  pending_search_type:
+    type: categorical
+    values:
+      - libro
+      - autor
+    influence_conversation: true
+    mappings:
+      - type: custom
+
+responses:
+  utter_greet:
+    - text: "Hola, soy tu asistente de libreria. Puedo buscar libros por titulo o autores en Open Library."
+  utter_goodbye:
+    - text: "Hasta luego. Cuando quieras seguimos buscando libros."
+  utter_chitchat:
+    - text: "Puedo conversar un poco, pero mi funcion principal es ayudarte a buscar libros y autores."
+  utter_default:
+    - text: "No entendi bien. Podes pedirme un libro por titulo o libros de un autor."
+  utter_ask_titulo_libro:
+    - text: "Decime el titulo del libro que queres buscar."
+  utter_ask_nombre_autor:
+    - text: "Decime el nombre del autor que queres buscar."
+  utter_no_input:
+    - text: "Como no recibi respuesta, cierro esta consulta. Si queres seguimos despues."
+
+actions:
+  - action_handle_buscar_libro
+  - action_handle_buscar_autor
+  - action_receive_titulo
+  - action_receive_autor
+  - action_handle_no_input
+  - action_end_conversation
+
+session_config:
+  session_expiration_time: 60
+  carry_over_slots_to_new_session: true

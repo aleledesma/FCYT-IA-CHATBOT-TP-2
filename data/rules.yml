@@ -1,0 +1,53 @@
+version: "3.1"
+
+rules:
+  - rule: responder saludo
+    steps:
+      - intent: greet
+      - action: utter_greet
+
+  - rule: responder chitchat
+    steps:
+      - intent: chitchat
+      - action: utter_chitchat
+
+  - rule: fallback nlu
+    steps:
+      - intent: nlu_fallback
+      - action: utter_default
+
+  - rule: iniciar busqueda de libro
+    steps:
+      - intent: buscar_libro
+      - action: action_handle_buscar_libro
+
+  - rule: iniciar busqueda por autor
+    steps:
+      - intent: buscar_por_autor
+      - action: action_handle_buscar_autor
+
+  - rule: recibir titulo pendiente
+    condition:
+      - slot_was_set:
+          - pending_search_type: libro
+    steps:
+      - intent: informar_titulo
+      - action: action_receive_titulo
+
+  - rule: recibir autor pendiente
+    condition:
+      - slot_was_set:
+          - pending_search_type: autor
+    steps:
+      - intent: informar_autor
+      - action: action_receive_autor
+
+  - rule: manejar no input
+    steps:
+      - intent: EXTERNAL_no_input
+      - action: action_handle_no_input
+
+  - rule: despedida
+    steps:
+      - intent: goodbye
+      - action: action_end_conversation

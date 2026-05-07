@@ -1,0 +1,38 @@
+version: "3.1"
+
+stories:
+  - story: saludo y busqueda directa
+    steps:
+      - intent: greet
+      - action: utter_greet
+      - intent: buscar_libro
+      - action: action_handle_buscar_libro
+
+  - story: pedir titulo y responder
+    steps:
+      - intent: buscar_libro
+      - action: action_handle_buscar_libro
+      - slot_was_set:
+          - pending_search_type: libro
+      - intent: informar_titulo
+      - action: action_receive_titulo
+
+  - story: pedir autor y responder
+    steps:
+      - intent: buscar_por_autor
+      - action: action_handle_buscar_autor
+      - slot_was_set:
+          - pending_search_type: autor
+      - intent: informar_autor
+      - action: action_receive_autor
+
+  - story: interrupcion con chitchat mientras espera titulo
+    steps:
+      - intent: buscar_libro
+      - action: action_handle_buscar_libro
+      - slot_was_set:
+          - pending_search_type: libro
+      - intent: chitchat
+      - action: utter_chitchat
+      - intent: informar_titulo
+      - action: action_receive_titulo
